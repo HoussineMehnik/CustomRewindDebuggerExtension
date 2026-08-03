@@ -1,0 +1,41 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"EngineVersion": "5.7.0",
+	"FriendlyName": "Custom Rewind Debugger Extension",
+	"Description": "Adds your own tracks to the Rewind Debugger. Record duration bars and point events from C++ macros or Blueprint nodes, with any number of properties per record - structs, containers and object references expand into a searchable details tree. Compiled out of shipping builds.",
+	"Category": "Debugging",
+	"CreatedBy": "Elhoussine Mehnik",
+	"CreatedByURL": "http://unrealengineresources.com/",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "http://unrealengineresources.com/",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "CustomRewindExtensionRuntime",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "CustomRewindExtensionEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "CustomRewindExtensionUncooked",
+			"Type": "UncookedOnly",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "GameplayInsights",
+			"Enabled": true
+		}
+	]
+}

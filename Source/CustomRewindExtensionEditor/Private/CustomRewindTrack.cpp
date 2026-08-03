@@ -477,8 +477,8 @@ namespace UE::CustomRewindExtension
 			TraceServices::FAnalysisSessionReadScope ReadScope(*Session);
 			if (const FCustomTraceProvider* Provider = GetProvider(*Session))
 			{
-				EventData->Points.SetNum(0, EAllowShrinking::No);
-				EventData->Windows.SetNum(0);
+				EventData->EventPoints.SetNum(0, EAllowShrinking::No);
+				EventData->EventWindows.SetNum(0);
 
 				const FColor DotColor = NameToColor(Path).ToFColor(true);
 				const FText DisplayNameText = FText::FromString(DisplayName);
@@ -487,7 +487,7 @@ namespace UE::CustomRewindExtension
 					{
 						if (Record.Path == Path)
 						{
-							EventData->Points.Add({ Record.EventTime, DisplayNameText, DisplayNameText, DotColor });
+							EventData->EventPoints.Add({ Record.EventTime, DisplayNameText, DisplayNameText, DotColor });
 						}
 						return true;
 					});

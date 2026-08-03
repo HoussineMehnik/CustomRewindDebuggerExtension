@@ -81,9 +81,12 @@ namespace UE::CustomRewindExtension::Check
 		void Install() { InternalInstance = this; }
 		static void Uninstall() { InternalInstance = nullptr; }
 
+		void SetScrubTime(double InTime) override { ScrubTime = InTime; }
+
 		//~ The handful the tracks actually use
 		double GetScrubTime() const override { return ScrubTime; }
 		const TraceServices::IAnalysisSession* GetAnalysisSession() const override { return Session.Get(); }
+		TSharedPtr<const TraceServices::IAnalysisSession> GetAnalysisSessionAsShared() const override { return Session; }
 		const TRange<double>& GetCurrentTraceRange() const override { return TraceRange; }
 		const TRange<double>& GetCurrentViewRange() const override { return ViewRange; }
 		double GetRecordingDuration() const override { return TraceRange.GetUpperBoundValue(); }
@@ -92,6 +95,8 @@ namespace UE::CustomRewindExtension::Check
 		//~ Everything else is inert
 		bool CanStartRecording() const override { return false; }
 		void StartRecording() const override {}
+		void CenterViewOnTime(double) override {}
+		TSharedPtr<UE::TraceBasedDebuggers::FSessionInfo> GetSelectedDebugSessionInfo() const override { return nullptr; }
 		uint64 GetRootObjectId() const override { return 0; }
 		TArray<TSharedPtr<FDebugObjectInfo>>& GetDebuggedObjects() override { return DebuggedObjects; }
 		void SetObjectToDebug(RewindDebugger::FObjectId) override {}
@@ -103,7 +108,6 @@ namespace UE::CustomRewindExtension::Check
 		void SetRootObjectPosition(const TOptional<FVector>&) override {}
 		UWorld* GetWorldToVisualize() const override { return nullptr; }
 		bool IsRecording() const override { return false; }
-		bool IsTraceFileLoaded() const override { return true; }
 		bool IsPIESimulating() const override { return false; }
 		void OpenDetailsPanel() override {}
 		const FObjectInfo* FindTypedOuterInfo(TNotNull<const UStruct*>, TNotNull<const IGameplayProvider*>, uint64) const override { return nullptr; }
